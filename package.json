@@ -2,20 +2,23 @@
   "name": "webamp-desktop",
   "version": "0.4.0",
   "description": "Desktop version of Winamp 2.9 reimplementation in HTML5 and JS",
+  "engines": {
+    "node": ">=16 <19"
+  },
   "main": "main.js",
   "scripts": {
     "copy": "cp -r ./bundled/* ./dist",
-    "build": "yarn run copy && yarn build:src",
-    "build:src": "npx parcel build --public-url ./ --no-source-maps ./src/index.html",
-    "watch": "npx parcel watch --public-url ./ --no-source-maps --hmr-hostname 127.0.0.1 --hmr-port 54439 ./src/index.html",
+    "build": "npm run copy && npm run build:src",
+    "build:src": "./node_modules/.bin/parcel build --public-url ./ --no-source-maps ./src/index.html",
+    "watch": "./node_modules/.bin/parcel watch --public-url ./ --no-source-maps --hmr-hostname 127.0.0.1 --hmr-port 54439 ./src/index.html",
     "test": "jest",
     "electron": "./node_modules/.bin/electron .",
-    "start": "yarn run build && electron .",
+    "start": "npm run build && electron .",
     "pack:win": "electron-builder -w --x64",
     "pack:linux": "electron-builder -l --x64",
     "pack:mac": "electron-builder -m --x64",
-    "pack": "yarn run pack:win && yarn run pack:linux && yarn run pack:mac",
-    "dist": "yarn run build && electron-builder --x64"
+    "pack": "npm run pack:win && npm run pack:linux && npm run pack:mac",
+    "dist": "npm run build && electron-builder --x64"
   },
   "homepage": "https://github.com/durasj/webamp-desktop",
   "repository": "https://github.com/durasj/webamp-desktop",
@@ -40,7 +43,7 @@
     "electron-debug": "^3.0.1",
     "eslint": "^5.16.0",
     "jest": "^25.1.0",
-    "parcel-bundler": "~1.12.4",
+    "parcel-bundler": "^1.12.4",
     "spectron": "^8.0.0",
     "ts-jest": "^25.0.0",
     "tslint": "^6.0.0",

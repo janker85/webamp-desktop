@@ -1,2 +1,5 @@
 .cache
 node_modules
+*.lock
+yarn.lock
+*.lock
